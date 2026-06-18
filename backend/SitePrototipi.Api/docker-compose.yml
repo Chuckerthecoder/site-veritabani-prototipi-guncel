@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      SA_PASSWORD: "SitePrototipi_Password123!"
+    ports:
+      - "1433:1433"
+
+  backend:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development # İşte arayüzü görünür yapacak o sihirli satır
+    depends_on:
+      - db

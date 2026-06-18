@@ -1,0 +1,44 @@
+@baseUrl = https://localhost:5001
+@token = TOKEN_BURAYA
+
+### Register
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "ad": "Test",
+  "soyad": "Musteri",
+  "mail": "test.musteri@example.com",
+  "password": "Test12345!",
+  "sehir": "Istanbul"
+}
+
+### Login
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "mail": "test.musteri@example.com",
+  "password": "Test12345!"
+}
+
+### Products
+GET {{baseUrl}}/api/products
+
+### Search Products
+GET {{baseUrl}}/api/products?search=iphone
+
+### Create Order
+POST {{baseUrl}}/api/orders
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "urunID": 1,
+  "odemeTuru": "Kredi Karti",
+  "adet": 1
+}
+
+### My Orders
+GET {{baseUrl}}/api/orders/me
+Authorization: Bearer {{token}}
