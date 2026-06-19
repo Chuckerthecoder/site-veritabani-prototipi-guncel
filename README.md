@@ -1,29 +1,30 @@
-# Site Veritabanı Prototipi: Full-Stack Bir Deneyim
+# E-Commerce Database Architecture & Full-Stack Prototype
 
-Bu proje, veritabanı tasarımından arayüze kadar bir e-ticaret sisteminin nasıl bir "bütün" olarak çalıştığını anlamak için geliştirdiğim kişisel bir prototip çalışmasıdır.
+This project is a personal prototype developed to explore how a scalable e-commerce system (similar to major platforms like Trendyol) functions as a whole, from database design to the user interface. 
 
-## Proje Geçmişi ve Geliştirme Notları
-Bu proje, aslında 8 ay önce aldığım SQL kursunun final ödevi olarak başlattığım bir çalışmanın güncel ve geliştirilmiş halidir. O dönemki temel SQL bilgilerimi; .NET 8, modern bir frontend mimarisi (React + Tailwind) ve Docker ile harmanlayarak bir prototipten "full-stack" bir uygulamaya dönüştürdüm.
+## Project Philosophy & Development Process
+The core focus and primary personal effort of this project is the **Relational Database Architecture (SQL)**. I designed and implemented the entire database structure, focusing on data integrity, relational mapping, and efficient querying. 
 
-Bu süreçte, karşılaştığım teknik engelleri aşmak ve kod kalitesini (özellikle Dapper kullanımı ve API güvenliği konularında) optimize etmek için zaman zaman yapay zeka destekli araçlardan faydalandım. Bu sayede, sadece kodu yazmakla kalmadım; yazılan kodun neden daha verimli olduğunu ve modern standartlara nasıl uyarlanacağını öğrenerek gelişim sürecimi hızlandırdım.
+Instead of leaving the database as an isolated backend component, I wanted to see it in action within a real-world scenario. To achieve this, I integrated it with a modern frontend and backend architecture. While the SQL architecture was built entirely manually, **I actively utilized AI-assisted tools (Prompt Engineering) for the development of the .NET 8 Backend and React Frontend.** 
 
-## Neden Bu Projeyi Yaptım?
-Yazılım dünyasında genellikle backend ve frontend'in ayrı ayrı nasıl çalıştığına odaklanıyoruz. Ancak benim asıl merak ettiğim, veritabanındaki bir verinin arka tarafta nasıl işlenip, API üzerinden güvenle alınıp, kullanıcı ekranında nasıl anlamlı bir arayüze dönüştüğüydü. Bu proje, teorik bilgilerimi pratikteki gerçek dünya problemlerine (stok yönetimi, kullanıcı güvenliği, veri tutarlılığı) nasıl uygulayacağımı test ettiğim bir "oyun alanı" oldu.
+This hybrid approach allowed me to shift my focus from writing boilerplate code to understanding **system integration**: how data is securely fetched via APIs, managed through architectural patterns (like Dapper), and rendered on a modern UI.
 
-## Neyi, Nasıl Çözdüm?
-* **Stok Yönetimi:** Sipariş verilirken stokların güncellenmesi işini C# kodlarında karmaşıklaştırmak yerine, SQL Server tarafında bir **Trigger** ile otomatik hale getirdim.
-* **Backend:** Dapper ile SQL sorgularını doğrudan kontrol ederek, veri erişim katmanının performansını ve öğrenilebilirliğini artırdım.
-* **Güvenlik:** Kullanıcı şifrelerini BCrypt ile hash'leyerek sakladım ve JWT ile güvenli bir yetkilendirme altyapısı kurdum.
-* **Frontend:** Vite ve React ile modern, bileşen tabanlı bir yapı kurdum. Tailwind CSS sayesinde arayüz tasarımını temiz ve hızlı tuttum.
+## What I Solved & Learned
+* **Database & Stock Management (Manual Core):** Rather than handling stock updates via complex backend logic, I implemented an **SQL Trigger** on the SQL Server side to ensure automated and fail-safe stock management during the order process.
+* **Backend Architecture (AI-Assisted):** Utilized Dapper for direct and performant SQL query execution, improving my understanding of the Data Access Layer.
+* **Security & Authentication (AI-Assisted):** Implemented secure password storage using BCrypt and built a robust authorization infrastructure using JWT (JSON Web Tokens).
+* **Frontend Design (AI-Assisted):** Established a component-based modern UI using React and Vite, styled cleanly and efficiently with Tailwind CSS.
 
-## Proje Yapısı
+## Tech Stack Overview
+* **Database:** SQL Server, Relational Design, Triggers
+* **Backend:** .NET 8 Web API, Dapper, JWT
+* **Frontend:** React, Vite, Tailwind CSS
+* **Environment:** Docker
+
+## Project Structure
 ```text
 .
 ├── backend/      # .NET 8 Web API & Dapper
 ├── frontend/     # React, Vite, Tailwind
-├── database/     # SQL Server scriptlerim
-└── docs/         # Deployment notları
-docs/DEPLOYMENT.md
-```
-
-Yayinlama adimlari `docs/DEPLOYMENT.md` dosyasinda anlatilmistir.
+├── database/     # My manual SQL Server scripts
+└── docs/         # Deployment notes
